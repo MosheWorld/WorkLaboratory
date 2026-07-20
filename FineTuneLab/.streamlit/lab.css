@@ -1,0 +1,141 @@
+.stMainBlockContainer {
+  max-width: 1190px;
+  padding-top: 3.3rem;
+  padding-bottom: 4rem;
+}
+
+.lab-hero {
+  background: linear-gradient(115deg, #123438, #164b48);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.35rem, 3vw, 2.45rem);
+  border-radius: 22px;
+  color: #f9f6ed;
+  overflow: hidden;
+}
+
+.lab-hero .lab-context {
+  color: #a7d8c7;
+  font-size: .72rem;
+  font-weight: 750;
+  letter-spacing: .13em;
+}
+
+.lab-hero h1 {
+  color: inherit;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.04;
+  margin: .45rem 0 .65rem;
+  padding: 0;
+  letter-spacing: -.04em;
+}
+
+.lab-hero p {
+  color: #d7eae0;
+  font-size: 1rem;
+  margin: 0;
+  max-width: 31rem;
+}
+
+.hero-digits {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  flex-shrink: 0;
+}
+
+.hero-digits span {
+  display: grid;
+  place-items: center;
+  width: clamp(2.7rem, 6vw, 5.1rem);
+  aspect-ratio: .86;
+  border: 1px solid #f1b27c;
+  border-radius: 13px;
+  color: #ffd3aa;
+  background: #f5ad701c;
+  font: italic 500 clamp(1.6rem, 5vw, 3.2rem) Georgia, serif;
+  transform: rotate(-9deg);
+}
+
+.hero-digits span + span { transform: rotate(8deg); }
+
+.architecture {
+  background: #fffdf7;
+  border: 1px solid #d9dfd6;
+  border-radius: 15px;
+  padding: .95rem 1.1rem;
+}
+
+.architecture-heading h2 {
+  font-size: 1rem;
+  margin: 0 0 .2rem;
+  padding: 0;
+}
+
+.architecture-heading p {
+  color: #526966;
+  font-size: .83rem;
+  margin: 0 0 .75rem;
+}
+
+.architecture-layers {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: .48rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.architecture-layers .layer {
+  display: grid;
+  gap: .1rem;
+  align-content: center;
+  padding: .48rem .65rem;
+  min-width: 0;
+  border: 1px solid #d4dfd7;
+  border-radius: 9px;
+  background: #edf4ed;
+}
+
+.architecture-layers .input { background: #f5f1e8; border-color: #e4ddc9; }
+.architecture-layers .train { background: #f8e7d5; border-color: #eec8a2; }
+.layer-name { font-size: .72rem; font-weight: 650; color: #48605e; }
+.layer strong { font-size: clamp(.95rem, 2vw, 1.24rem); line-height: 1.18; }
+.layer-state { color: #456d61; font-size: .67rem; font-weight: 600; }
+.train .layer-state { color: #814112; }
+
+.st-key-base_step, .st-key-fine_step, .st-key-gallery, .st-key-comparison {
+  background: #fffdf7;
+  border-radius: 15px;
+}
+.st-key-gallery [data-testid="stImage"] img,
+.st-key-comparison [data-testid="stImage"] img {
+  border-radius: 8px;
+}
+.st-key-gallery [data-testid="stImage"] { display: flex; justify-content: center; }
+.st-key-gallery [data-testid="stNumberInput"] { max-width: 10.5rem; }
+.st-key-gallery [data-testid="stNumberInput"] input { text-align: center; }
+.st-key-gallery [data-testid="stRadio"] [role="radiogroup"] { row-gap: .25rem; }
+.st-key-comparison [data-testid="stMetricValue"] {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  color: #0d6157;
+}
+
+@media (max-width: 760px) {
+  .stMainBlockContainer { padding-top: 2.7rem; }
+  .architecture-layers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero-digits { display: none; }
+  .st-key-gallery [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+  .st-key-gallery [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    width: calc(25% - .75rem) !important;
+    min-width: calc(25% - .75rem) !important;
+    flex: 1 1 calc(25% - .75rem) !important;
+  }
+}

@@ -1,0 +1,40 @@
+name: uimetric
+
+include:
+  - ./analytics/umami/compose.yaml
+
+services:
+  backend:
+    build: ./backend
+    environment:
+      UMAMI_URL: http://umami:3000
+      UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:?Set UMAMI_WEBSITE_ID in .env}
+    depends_on:
+      umami-setup:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:4000/api/demo/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:?Set UMAMI_WEBSITE_ID in .env}
+        VITE_POSTHOG_PROJECT_KEY: ${POSTHOG_PROJECT_KEY:-}
+    ports:
+      - "127.0.0.1:${APP_PORT:-5173}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+      umami:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

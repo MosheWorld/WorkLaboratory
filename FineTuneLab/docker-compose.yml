@@ -1,0 +1,12 @@
+name: fine-tune-lab
+services:
+  lab:
+    build: .
+    ports:
+      - "127.0.0.1:${LAB_PORT:-8501}:8501"
+    volumes:
+      - lab_data:/lab/data
+      - lab_artifacts:/lab/artifacts
+volumes:
+  lab_data:
+  lab_artifacts:

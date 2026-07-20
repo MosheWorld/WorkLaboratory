@@ -1,0 +1,53 @@
+services:
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.1
+    ports:
+      - "127.0.0.1:${UMAMI_PORT:-3000}:3000"
+    environment:
+      DATABASE_URL: postgresql://umami:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@umami-db:5432/umami
+      APP_SECRET: ${APP_SECRET:?Set APP_SECRET in .env}
+      TWO_FACTOR_ENCRYPTION_KEY: ${TWO_FACTOR_ENCRYPTION_KEY:-}
+      DISABLE_TELEMETRY: "1"
+    depends_on:
+      umami-db:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/heartbeat"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  umami-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - umami-db-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "umami", "-d", "umami"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  umami-setup:
+    image: postgres:16
+    depends_on:
+      umami:
+        condition: service_healthy
+    environment:
+      PGHOST: umami-db
+      PGDATABASE: umami
+      PGUSER: umami
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      WEBSITE_ID: ${UMAMI_WEBSITE_ID:?Set UMAMI_WEBSITE_ID in .env}
+    volumes:
+      - ./seed-website.sql:/seed-website.sql:ro
+    command: ["psql", "-X", "--set=ON_ERROR_STOP=1", "--file=/seed-website.sql"]
+
+volumes:
+  umami-db-data:

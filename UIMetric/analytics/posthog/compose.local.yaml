@@ -1,0 +1,22 @@
+services:
+  proxy:
+    ports: !override
+      - "127.0.0.1:3031:80"
+  objectstorage:
+    ports: !reset []
+  temporal:
+    ports: !reset []
+  temporal-ui:
+    ports: !reset []
+  web:
+    command:
+      - /bin/bash
+      - -ec
+      - |
+        until (: </dev/tcp/clickhouse/9000) 2>/dev/null && (: </dev/tcp/db/5432) 2>/dev/null; do sleep 2; done
+        ./bin/migrate
+        exec ./bin/docker-server
+    volumes: !reset []
+  temporal-django-worker:
+    command: ./bin/temporal-django-worker
+    volumes: !reset []
